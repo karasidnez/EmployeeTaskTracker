@@ -4,6 +4,10 @@ class Employee(
     private var salary: Int,
     private var yearsOfExperience: Int
 ) : ReportGenerator {
+    // Добавляем свойство currentTask
+    var currentTask: Task? = null
+        private set
+
     fun getFullName(): String = fullName
     fun getPosition(): String = position
     fun getSalary(): Int = salary
@@ -27,7 +31,28 @@ class Employee(
         }
     }
 
+    // Метод для назначения задачи
+    fun assignTask(newTask: Task) {
+        if (currentTask != null && currentTask?.isCompleted == false) {
+            println("Сотрудник уже занят задачей '${currentTask?.title}'")
+        } else {
+            currentTask = newTask
+            println("Задача '${newTask.title}' назначена сотруднику $fullName")
+        }
+    }
+
     override fun generateReport(): String {
+        val taskInfo = if (currentTask != null) {
+            """
+            |Текущая задача: ${currentTask?.title}
+            |Приоритет: ${currentTask?.priority}
+            |Статус: ${if (currentTask?.isCompleted == true) "Выполнена" else "В процессе"}
+            |Описание: ${currentTask?.description}
+            """.trimMargin()
+        } else {
+            "Текущая задача: Нет активной задачи"
+        }
+
         return """
             |=================================
             |Отчет о сотруднике:
@@ -36,6 +61,7 @@ class Employee(
             |Должность: $position
             |Зарплата: $salary руб.
             |Опыт работы: $yearsOfExperience лет
+            |$taskInfo
             |=================================
         """.trimMargin()
     }

@@ -1,19 +1,63 @@
 fun main() {
-    val employee = Employee("Иванов Иван Иванович", "Менеджер", 50000, 3)
+    println("=== Моделирование рабочего процесса ===\n")
+    val employee = Employee("Иванов Иван Иванович", "Разработчик", 80000, 5)
+
     val devDepartment = DevelopmentDepartment()
-    val testDepartment = TestingDepartment()
 
-    val reportGenerators: List<ReportGenerator> = listOf(employee, devDepartment, testDepartment)
+    val task1 = Task(
+        "Рефакторинг кода",
+        "Провести рефакторинг модуля аутентификации",
+        Priority.HIGH
+    )
 
-    println("Демонстрация полиморфизма ReportGenerator:")
+    val task2 = Task(
+        "Добавить фичу",
+        "Реализовать новый функционал экспорта отчетов",
+        Priority.MEDIUM
+    )
+
+    val task3 = Task(
+        "Исправить баг",
+        "Исправить проблему с кэшированием данных",
+        Priority.HIGH
+    )
+
+    println("1. Назначаем первую задачу:")
+    employee.assignTask(task1)
+
+    println("\n2. Пытаемся назначить вторую задачу:")
+    employee.assignTask(task2)
+
+    println("\n3. Завершаем текущую задачу:")
+    task1.isCompleted = true
+    println("Задача '${task1.title}' выполнена")
+
+    println("\n4. Назначаем вторую задачу после завершения первой:")
+    employee.assignTask(task2)
+
+    println("\n" + "=".repeat(50))
+    println("СВОДНЫЙ ОТЧЕТ:")
     println("=".repeat(50))
 
-    for (generator in reportGenerators) {
-        println(generator.generateReport())
-        println()
+
+    println(employee.generateReport())
+
+    println("\n" + devDepartment.generateReport())
+
+    println("\n" + "=".repeat(50))
+    println("ВСЕ ЗАДАЧИ:")
+    println("=".repeat(50))
+    val tasks = listOf(task1, task2, task3)
+    tasks.forEachIndexed { index, task ->
+        println("${index + 1}. ${task.title} | Приоритет: ${task.priority} | Статус: ${if (task.isCompleted) "✅ Выполнена" else "⏳ В процессе"}")
     }
 
-    println("Установка некорректной зарплаты:")
-    employee.setSalary(-5000)
-    println("Текущая зарплата: ${employee.getSalary()}")
+    println("\n" + "=".repeat(50))
+    println("ПОЛИМОРФИЗМ РЕПОРТОВ:")
+    println("=".repeat(50))
+    val reportGenerators: List<ReportGenerator> = listOf(employee, devDepartment)
+    reportGenerators.forEach {
+        println(it.generateReport())
+        println("-".repeat(30))
+    }
 }
