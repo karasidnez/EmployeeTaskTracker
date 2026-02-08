@@ -3,11 +3,12 @@ class Employee(
     private var position: String,
     private var salary: Int,
     private var yearsOfExperience: Int
-) {
+) : ReportGenerator {
     fun getFullName(): String = fullName
     fun getPosition(): String = position
     fun getSalary(): Int = salary
     fun getYearsOfExperience(): Int = yearsOfExperience
+
     fun setSalary(value: Int) {
         if (value < 0) {
             println("Предупреждение: зарплата не может быть отрицательной. Установлено значение 0.")
@@ -16,6 +17,7 @@ class Employee(
             salary = value
         }
     }
+
     fun setYearsOfExperience(value: Int) {
         if (value > 50) {
             println("Предупреждение: опыт работы не может превышать 50 лет. Установлено значение 50.")
@@ -24,15 +26,17 @@ class Employee(
             yearsOfExperience = value
         }
     }
-}
 
-fun main() {
-    val employee = Employee("Иванов Иван Иванович", "Менеджер", 50000, 3)
-    employee.setSalary(-1000)
-    employee.setSalary(60000)
-    employee.setYearsOfExperience(60)
-    employee.setYearsOfExperience(10)
-    println("\nТекущие значения:")
-    println("Зарплата: ${employee.getSalary()}")
-    println("Опыт работы: ${employee.getYearsOfExperience()}")
+    override fun generateReport(): String {
+        return """
+            |=================================
+            |Отчет о сотруднике:
+            |---------------------------------
+            |ФИО: $fullName
+            |Должность: $position
+            |Зарплата: $salary руб.
+            |Опыт работы: $yearsOfExperience лет
+            |=================================
+        """.trimMargin()
+    }
 }

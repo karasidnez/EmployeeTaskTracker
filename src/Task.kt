@@ -36,5 +36,6 @@ fun main() {
     println("Копия task1 с LOW приоритетом: $task1Copy")
     println("task1 == task1Copy: ${task1 == task1Copy}")
     val task1Completed = task1.copy(isCompleted = true)
-    println("Копия task1 с isCompleted=true: $task1Completed")
-}
+    println("Копия task1 с isCompleted=true: $task1Completed")}
+
+
